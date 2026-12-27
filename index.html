@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acción Comunal — Descarga la DEMO Gratis por 15 Días (Android y Windows)</title>
+  <meta name="description" content="Organiza afiliados, tesorería, carnet tipo cédula, actas, conciliación y permisos de tu Junta de Acción Comunal. Descarga gratis la DEMO completa por 15 días para Android y Windows." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <style>
+    :root {
+      --verde-profundo: #1C2F05;
+      --verde-oscuro: #2F4F08;
+      --verde-medio: #3F610C;
+      --verde-escudo: #84BC27;
+      --verde-suave: #EBF4DC;
+      --amarillo: #F6D812;
+      --amarillo-suave: #FFF9D6;
+      --azul: #0098D3;
+      --azul-oscuro: #006694;
+      --rojo: #D92621;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #169B49;
+      --fondo: #F4F7EF;
+      --blanco: #FFFFFF;
+      --texto: #18210E;
+      --texto-sec: #49573B;
+      --borde: #D4E0C1;
+      --sombra: 0 12px 34px rgba(28, 47, 5, 0.10);
+      --sombra-fuerte: 0 20px 48px rgba(15, 29, 2, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* Barra tricolor colombiana */
+    .tricolor {
+      height: 7px;
+      width: 100%;
+      background: linear-gradient(to right, #FFF500 0% 50%, #0098D3 50% 75%, #D92621 75% 100%);
+    }
+
+    /* Navbar superior */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(28, 47, 5, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -0.2px;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amarillo); }
+    .nav-cta {
+      background: var(--amarillo);
+      color: #162007 !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800 !important;
+      box-shadow: 0 4px 12px rgba(246, 216, 18, 0.25);
+    }
+    @media (max-width: 780px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+
+    /* Hero cinematográfico con personaje 3D animado */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 80% 25%, rgba(132, 188, 39, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 12% 85%, rgba(0, 152, 211, 0.16) 0%, transparent 40%),
+        linear-gradient(148deg, #162704 0%, #264007 52%, #3B5B0B 100%);
+      color: #fff;
+      padding: 46px 20px 64px;
+      overflow: hidden;
+    }
+    .hero-bg-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+    }
+    .badge-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(246, 216, 18, 0.16);
+      border: 1px solid rgba(246, 216, 18, 0.55);
+      color: var(--amarillo);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      animation: fadeSlideDown 0.7s ease-out both;
+    }
+    .hero-shield-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      animation: fadeSlideUp 0.7s ease-out 0.1s both;
+    }
+    @media (max-width: 920px) {
+      .hero-shield-row { justify-content: center; flex-direction: column; gap: 10px; }
+    }
+    .hero-shield {
+      width: 82px;
+      height: 82px;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
+      animation: floatShield 4.2s ease-in-out infinite;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(36px, 5.2vw, 56px);
+      line-height: 1.04;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+    .hero h1 span { color: var(--amarillo); }
+    .hero p.lead {
+      font-size: clamp(16px, 2vw, 19px);
+      color: #ECF5DC;
+      max-width: 590px;
+      margin: 14px 0 24px;
+      animation: fadeSlideUp 0.7s ease-out 0.2s both;
+    }
+    @media (max-width: 920px) {
+      .hero p.lead { margin-left: auto; margin-right: auto; }
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      animation: fadeSlideUp 0.7s ease-out 0.3s both;
+    }
+    @media (max-width: 920px) {
+      .hero-actions { justify-content: center; }
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15.5px;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-3px); filter: brightness(1.04); }
+    .btn:active { transform: translateY(0); }
+    .btn-gold {
+      background: var(--amarillo);
+      color: #162205;
+      box-shadow: 0 10px 24px rgba(246, 216, 18, 0.30);
+    }
+    .btn-wa {
+      background: var(--whatsapp);
+      color: #082B14;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.28);
+    }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.10);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+    }
+    .btn-green {
+      background: var(--verde-medio);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(47, 79, 8, 0.28);
+    }
+    .btn-blue {
+      background: var(--azul);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(0, 152, 211, 0.28);
+    }
+    .hero-checks {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      font-size: 13.5px;
+      color: #DCEBC2;
+      font-weight: 600;
+      animation: fadeSlideUp 0.7s ease-out 0.4s both;
+    }
+    @media (max-width: 920px) {
+      .hero-checks { justify-content: center; }
+    }
+
+    /* Teléfono con personaje cómic 3D en vivo */
+    .phone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatPhone 5.5s ease-in-out infinite;
+    }
+    .phone-frame {
+      position: relative;
+      width: min(325px, 86vw);
+      background: #10140C;
+      border-radius: 34px;
+      padding: 11px;
+      border: 3px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(132, 188, 39, 0.35);
+    }
+    .phone-notch {
+      width: 96px;
+      height: 16px;
+      background: #10140C;
+      border-radius: 0 0 14px 14px;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+    }
+    .phone-screen {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 9 / 16;
+    }
+    .phone-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .phone-controls {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .pill-ctrl {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .pill-ctrl:hover { background: rgba(246, 216, 18, 0.28); border-color: var(--amarillo); transform: translateY(-1px); }
+    .phone-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: #DCEBC2;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Secciones generales */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+    .sec-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+    .sec-tag {
+      display: inline-block;
+      background: var(--verde-suave);
+      color: var(--verde-oscuro);
+      border: 1px solid var(--borde);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+    .sec-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(27px, 3.6vw, 38px);
+      color: var(--verde-profundo);
+      line-height: 1.15;
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--texto-sec);
+      font-size: 16.5px;
+    }
+
+    /* Tarjetas gigantes de descarga */
+    .downloads-bg {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEF4E3 100%);
+      border-top: 1px solid var(--borde);
+      border-bottom: 1px solid var(--borde);
+    }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 820px) {
+      .dl-grid { grid-template-columns: 1fr; }
+    }
+    .dl-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 28px;
+      border: 2px solid var(--borde);
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .dl-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--sombra-fuerte);
+    }
+    .dl-card.android { border-top: 7px solid var(--verde-escudo); }
+    .dl-card.android:hover { border-color: var(--verde-escudo); }
+    .dl-card.windows { border-top: 7px solid var(--azul); }
+    .dl-card.windows:hover { border-color: var(--azul); }
+    .dl-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .dl-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+    .android .dl-icon { background: #E9F6D8; }
+    .windows .dl-icon { background: #E0F3FC; }
+    .dl-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--verde-profundo);
+    }
+    .dl-meta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--texto-sec);
+    }
+    .dl-card p {
+      margin: 0;
+      color: var(--texto-sec);
+      font-size: 14.5px;
+    }
+    .dl-steps {
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--texto);
+    }
+    .dl-steps strong { color: var(--verde-oscuro); }
+    .dl-steps ol { margin: 6px 0 0; padding-left: 18px; }
+    .dl-steps li { margin-bottom: 3px; }
+    .dl-alt {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--texto-sec);
+    }
+    .dl-alt a {
+      color: var(--azul-oscuro);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .dl-alt a:hover { text-decoration: underline; }
+    .drive-folder-bar {
+      margin-top: 24px;
+      background: var(--amarillo-suave);
+      border: 1.5px solid #E5D15A;
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4B3E00;
+    }
+    .drive-folder-bar a {
+      background: #1C2F05;
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* Tira de cómic 3D animada */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 860px) {
+      .story-grid { grid-template-columns: 1fr; }
+    }
+    .comic-panel {
+      background: #fff;
+      border: 4px solid #161813;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 7px 7px 0 #161813;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .comic-panel:hover {
+      transform: translate(-3px, -5px) rotate(-0.6deg);
+      box-shadow: 11px 12px 0 var(--verde-oscuro);
+    }
+    .comic-panel img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .comic-cap {
+      padding: 14px 16px;
+      background: #FFFDF6;
+      border-top: 3px solid #161813;
+    }
+    .comic-step {
+      display: inline-block;
+      background: var(--amarillo);
+      color: #161813;
+      font-weight: 900;
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      border: 2px solid #161813;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .comic-cap h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      color: #161813;
+    }
+    .comic-cap p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #3A422F;
+    }
+    .watch-16x9 {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    /* Timeline 3 pasos */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 820px) {
+      .steps-row { grid-template-columns: 1fr; }
+    }
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--sombra);
+      position: relative;
+    }
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-escudo));
+      color: #fff;
+      font-weight: 900;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 18px; color: var(--verde-profundo); }
+    .step-card p { margin: 0; color: var(--texto-sec); font-size: 14px; }
+
+    /* Módulos */
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .mod-card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(28, 47, 5, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mod-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--verde-escudo);
+      box-shadow: var(--sombra);
+    }
+    .mod-emoji {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--verde-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+    .mod-card h3 { margin: 0 0 6px; font-size: 17px; color: var(--verde-profundo); }
+    .mod-card p { margin: 0; font-size: 13.8px; color: var(--texto-sec); }
+
+    /* Galería capturas reales */
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 860px) {
+      .shot-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .shot-grid { grid-template-columns: 1fr; }
+    }
+    .shot-card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
+      box-shadow: 0 6px 18px rgba(28, 47, 5, 0.08);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .shot-card:hover { transform: translateY(-5px); box-shadow: var(--sombra-fuerte); }
+    .shot-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+    }
+    .shot-label {
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--verde-profundo);
+      background: #fff;
+      border-top: 1px solid var(--borde);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    details.faq {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 4px 12px rgba(28, 47, 5, 0.04);
+    }
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--verde-profundo);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: "+";
+      font-size: 22px;
+      color: var(--verde-escudo);
+      font-weight: 900;
+      transition: transform 0.2s;
+    }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p {
+      margin: 10px 0 0;
+      color: var(--texto-sec);
+      font-size: 14.5px;
+    }
+
+    /* CTA final */
+    .final-banner {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(246, 216, 18, 0.18) 0%, transparent 45%),
+        linear-gradient(145deg, #1A2D04 0%, #36560A 100%);
+      color: #fff;
+      border-radius: 26px;
+      padding: 46px 26px;
+      text-align: center;
+      box-shadow: var(--sombra-fuerte);
+      position: relative;
+      overflow: hidden;
+    }
+    .final-banner img { width: 78px; margin-bottom: 12px; }
+    .final-banner h2 {
+      margin: 0 0 10px;
+      color: var(--amarillo);
+      font-size: clamp(26px, 3.6vw, 38px);
+    }
+    .final-banner p {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      color: #EEF6DF;
+      font-size: 16.5px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 20px 56px;
+      color: var(--texto-sec);
+      font-size: 13.5px;
+    }
+    footer a {
+      color: var(--verde-oscuro);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    /* Botón flotante de WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--whatsapp);
+      color: #072B13;
+      font-weight: 900;
+      font-size: 14.5px;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.45);
+      animation: pulseWa 2.4s ease-in-out infinite;
+    }
+    .wa-float:hover { transform: scale(1.05); }
+
+    /* Modales (Video 16:9 y Lightbox de capturas) */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 18, 4, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      position: relative;
+      max-width: 1040px;
+      width: 100%;
+    }
+    .modal-box video,
+    .modal-box img {
+      width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #000;
+      display: block;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .modal-close {
+      position: absolute;
+      top: -42px;
+      right: 0;
+      background: #fff;
+      color: #161813;
+      border: none;
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* Animaciones suaves */
+    @keyframes floatShield {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes floatPhone {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseWa {
+      0%, 100% { box-shadow: 0 10px 26px rgba(37, 211, 102, 0.45); }
+      50% { box-shadow: 0 10px 36px rgba(37, 211, 102, 0.78), 0 0 0 8px rgba(37, 211, 102, 0.16); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="tricolor"></div>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <img src="assets/escudo_comunal.png" alt="Escudo Acción Comunal" />
+        <span>Acción Comunal</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#historia">Historia 3D</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#capturas">Capturas</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="nav-cta" href="#descargas">Descargar DEMO</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO con personaje animado en vivo -->
+  <section class="hero">
+    <div class="hero-bg-dots"></div>
+    <div class="hero-grid">
+      <div>
+        <div class="badge-top">🎁 DEMO Completa Gratis · 15 Días Calendario · v2.8.0</div>
+        <div class="hero-shield-row">
+          <img class="hero-shield" src="assets/escudo_comunal.png" alt="Escudo Oficial Acción Comunal" />
+          <h1>Organiza tu<br /><span>Acción Comunal</span></h1>
+        </div>
+        <p class="lead">
+          La primera aplicación diseñada para <strong>Organizaciones y Juntas de Acción Comunal en Colombia</strong>.
+          Afiliados con carnet tipo cédula, tesorería con recibos por WhatsApp, actas, conciliación y permisos independientes por cargo — en <strong>Android y Windows</strong>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#descargas">⬇️ Descargar DEMO Gratis</a>
+          <a class="btn btn-wa" href="https://wa.me/573142104765?text=Hola%20Guillermo%2C%20quiero%20informaci%C3%B3n%20y%20cotizar%20la%20licencia%20de%20Acci%C3%B3n%20Comunal." target="_blank" rel="noopener">💬 Cotizar por WhatsApp</a>
+        </div>
+        <div class="hero-checks">
+          <span>✅ Todos los permisos por 15 días</span>
+          <span>✅ Funciona con o sin internet</span>
+          <span>✅ Al comprar, no pierdes tus datos</span>
+        </div>
+      </div>
+
+      <!-- Teléfono con comercial cómic 3D animado -->
+      <div class="phone-stage">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <video id="heroVideo" src="assets/comercial_9x16.mp4" autoplay muted loop playsinline poster="assets/vineta_2.jpg"></video>
+          </div>
+        </div>
+        <div class="phone-controls">
+          <button type="button" class="pill-ctrl" id="btnMute">🔊 Activar sonido</button>
+          <button type="button" class="pill-ctrl" id="btnPlay">⏸ Pausar</button>
+          <button type="button" class="pill-ctrl" id="btnWatchWide">🎬 Ver en pantalla completa</button>
+        </div>
+        <div class="phone-caption">Guillermo Conde Álvarez te explica en cómic 3D por qué tu junta necesita este programa</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE DESCARGAS -->
+  <div class="downloads-bg" id="descargas">
+    <section class="section">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Descarga directa y segura</span>
+        <h2>Elige tu equipo y prueba todo gratis por 15 días</h2>
+        <p>Descarga oficial alojada en Google Drive. Al iniciar por primera vez solo registras los datos básicos de tu junta.</p>
+      </div>
+
+      <div class="dl-grid">
+        <!-- Android -->
+        <div class="dl-card android reveal">
+          <div class="dl-header">
+            <div class="dl-icon">📱</div>
+            <div>
+              <h3 class="dl-title">Celular / Tablet Android</h3>
+              <div class="dl-meta">Accion_Comunal_DEMO_v2.8.0.apk · 60,9 MB</div>
+            </div>
+          </div>
+          <p>Ideal para llevar el libro de afiliados, tomar fotos, consultar pagos y generar carnets o recibos desde cualquier lugar.</p>
+          <a class="btn btn-green" href="https://drive.google.com/uc?export=download&id=1vTl5p8nE3hIXPVCZdoz9gIWyW403lped" target="_blank" rel="noopener">
+            ⬇️ Descargar DEMO para Android (.APK)
+          </a>
+          <div class="dl-alt">
+            ¿Problemas al descargar? <a href="https://drive.google.com/file/d/1vTl5p8nE3hIXPVCZdoz9gIWyW403lped/view?usp=sharing" target="_blank" rel="noopener">Abrir archivo en Google Drive →</a>
+          </div>
+          <div class="dl-steps">
+            <strong>Instalación en 3 pasos:</strong>
+            <ol>
+              <li>Descarga el archivo <strong>.APK</strong> en tu celular.</li>
+              <li>Ábrelo y permite instalar desde tu navegador o Drive.</li>
+              <li>Registra tu junta y disfruta los <strong>15 días completos</strong>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Windows -->
+        <div class="dl-card windows reveal">
+          <div class="dl-header">
+            <div class="dl-icon">💻</div>
+            <div>
+              <h3 class="dl-title">Computador Windows</h3>
+              <div class="dl-meta">Accion_Comunal_DEMO_v2.8.0_Instalar.exe · 14,5 MB</div>
+            </div>
+          </div>
+          <p>Un solo archivo instalador súper liviano con tu escudo oficial. Ideal para la oficina de la junta, imprimir PDF y trabajar tablas grandes.</p>
+          <a class="btn btn-blue" href="https://drive.google.com/uc?export=download&id=1HKg5skfd-P3H9Dy-1mCRFDaQlPGaeV3d" target="_blank" rel="noopener">
+            ⬇️ Descargar DEMO para Windows (.EXE)
+          </a>
+          <div class="dl-alt">
+            ¿Problemas al descargar? <a href="https://drive.google.com/file/d/1HKg5skfd-P3H9Dy-1mCRFDaQlPGaeV3d/view?usp=sharing" target="_blank" rel="noopener">Abrir archivo en Google Drive →</a>
+          </div>
+          <div class="dl-steps">
+            <strong>Instalación en 3 pasos:</strong>
+            <ol>
+              <li>Descarga el único archivo <strong>.EXE</strong> (no pide descomprimir).</li>
+              <li>Haz doble clic y pulsa <strong>Siguiente → Instalar</strong> (no pide clave admin).</li>
+              <li>Se crea el ícono en tu Escritorio y se abre automáticamente.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="drive-folder-bar reveal">
+        <span>📁 ¿Quieres ver todos los archivos oficiales y los videos comerciales en una sola carpeta?</span>
+        <a href="https://drive.google.com/drive/folders/1wREXjYfmV5mkLZJYshlNpeV1guRCm9Wn?usp=sharing" target="_blank" rel="noopener">Abrir carpeta en Google Drive →</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- HISTORIA CÓMIC 3D -->
+  <section class="section" id="historia">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Historia animada en 3D</span>
+      <h2>De las noches de cuadernos al orden total</h2>
+      <p>Así transforma Acción Comunal el trabajo diario de cada Presidente, Secretaria y Tesorero.</p>
+    </div>
+
+    <div class="story-grid">
+      <article class="comic-panel reveal">
+        <img src="assets/vineta_1.jpg" alt="Guillermo agotado cuadrando cuadernos en la noche" />
+        <div class="comic-cap">
+          <span class="comic-step">Escena 1 · 10:30 PM</span>
+          <h3>El problema de siempre</h3>
+          <p>Horas cuadrando cuadernos rayados, recibos sueltos y listados desactualizados antes de cada asamblea.</p>
+        </div>
+      </article>
+      <article class="comic-panel reveal">
+        <img src="assets/vineta_2.jpg" alt="Guillermo descubriendo la app Acción Comunal en celular y PC" />
+        <div class="comic-cap">
+          <span class="comic-step">Escena 2 · ¡El cambio!</span>
+          <h3>Todo en celular y computador</h3>
+          <p>Un solo programa donde cada dignatario trabaja con sus permisos y la información se mantiene al día.</p>
+        </div>
+      </article>
+      <article class="comic-panel reveal">
+        <img src="assets/vineta_3.jpg" alt="Guillermo sonriendo en su escritorio ordenado" />
+        <div class="comic-cap">
+          <span class="comic-step">Escena 3 · Orden total</span>
+          <h3>Informes y carnets en segundos</h3>
+          <p>Carnet tipo cédula, certificados en PDF con el escudo oficial y recibos enviados directo por WhatsApp.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="watch-16x9 reveal">
+      <button type="button" class="btn btn-green" id="btnWatchWide2">
+        🎬 Ver el comercial completo en HD con sonido (36 s)
+      </button>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA LA PRUEBA DE 15 DÍAS -->
+  <div class="downloads-bg">
+    <section class="section">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Sin complicaciones</span>
+        <h2>Así funciona tu prueba de 15 días calendario</h2>
+        <p>Si te gusta y compras la licencia, no tienes que volver a descargar ni reinstalar nada.</p>
+      </div>
+      <div class="steps-row">
+        <div class="step-card reveal">
+          <div class="step-num">1</div>
+          <h3>Descarga y registra tu junta</h3>
+          <p>Al abrirla por primera vez escribes el nombre de tu organización, municipio, contacto, WhatsApp y correo.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">2</div>
+          <h3>Prueba TODO por 15 días</h3>
+          <p>Usa todos los módulos sin bloqueos: crea socios, imprime carnets, haz recibos, prueba el cambio de cargo y guarda respaldos.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">3</div>
+          <h3>Activa sin perder tus datos</h3>
+          <p>Al decidir comprar, envías tus datos desde la misma ventana por WhatsApp. Te la activamos en línea y sigues con todo lo que ya registraste.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MÓDULOS -->
+  <section class="section" id="modulos">
+    <div class="sec-head reveal">
+      <span class="sec-tag">100% Completo</span>
+      <h2>Todo lo que tu organización necesita en un solo lugar</h2>
+      <p>Cada módulo es independiente y editable, pero conectado con los demás según los permisos de cada cargo.</p>
+    </div>
+    <div class="mod-grid">
+      <div class="mod-card reveal">
+        <div class="mod-emoji">👥</div>
+        <h3>Afiliados y Carnet PDF</h3>
+        <p>Libro de socios con foto, comité, certificado de afiliación, desafiliación y carnet tipo cédula listo para imprimir.</p>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-emoji">💰</div>
+        <h3>Tesorería y Recibos</h3>
+        <p>Ingresos, egresos, balance general PDF y recibos Media Carta con escudo y envío directo por WhatsApp o correo.</p>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-emoji">⚖️</div>
+        <h3>Comité de Conciliación</h3>
+        <p>Registro de casos, citaciones, acuerdos firmados y seguimiento confidencial según el rol autorizado.</p>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-emoji">🛠️</div>
+        <h3>Comisiones de Trabajo</h3>
+        <p>Crea los comités de tu junta, asigna coordinadores y lleva el control de tareas y avances comunitarios.</p>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-emoji">🏛️</div>
+        <h3>Directiva y Dignatarios</h3>
+        <p>Presidente, vicepresidente, secretaria, tesorero, fiscal y sus períodos con control de acceso por cédula y PIN.</p>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-emoji">📋</div>
+        <h3>Actas y Llamado a Lista</h3>
+        <p>Adjunta actas en PDF o Word, toma asistencia en asambleas y registra excusas con soporte fotográfico.</p>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-emoji">📦</div>
+        <h3>Bienes e Inventario</h3>
+        <p>Control de sillas, equipos, herramientas, salones y su valor estimado para la entrega de cuentas.</p>
+      </div>
+      <div class="mod-card reveal">
+        <div class="mod-emoji">🔐</div>
+        <h3>Permisos, Drive y Excel</h3>
+        <p>Hasta 15 equipos conectados al Google Drive privado de tu junta, importador de Excel, respaldos y auditoría.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPTURAS REALES -->
+  <div class="downloads-bg" id="capturas">
+    <section class="section">
+      <div class="sec-head reveal">
+        <span class="sec-tag">Imágenes reales</span>
+        <h2>Mira cómo se ve el programa por dentro</h2>
+        <p>Toca cualquier imagen para ampliarla en pantalla completa.</p>
+      </div>
+      <div class="shot-grid">
+        <div class="shot-card reveal" data-img="assets/capturas/cap_1_inicio.jpg">
+          <img src="assets/capturas/cap_1_inicio.jpg" alt="Panel de inicio Acción Comunal" />
+          <div class="shot-label">🏠 Panel principal con todos los módulos</div>
+        </div>
+        <div class="shot-card reveal" data-img="assets/capturas/cap_2_afiliados.jpg">
+          <img src="assets/capturas/cap_2_afiliados.jpg" alt="Afiliados con menú PDF y Carnet" />
+          <div class="shot-label">🪪 Afiliados: certificados y Carnet tipo cédula</div>
+        </div>
+        <div class="shot-card reveal" data-img="assets/capturas/cap_3_tesoreria.jpg">
+          <img src="assets/capturas/cap_3_tesoreria.jpg" alt="Módulo de Tesorería" />
+          <div class="shot-label">💰 Tesorería: ingresos, egresos y saldo</div>
+        </div>
+        <div class="shot-card reveal" data-img="assets/capturas/cap_4_recibo.jpg">
+          <img src="assets/capturas/cap_4_recibo.jpg" alt="Recibo Media Carta para WhatsApp" />
+          <div class="shot-label">🧾 Recibo Media Carta listo para WhatsApp</div>
+        </div>
+        <div class="shot-card reveal" data-img="assets/capturas/cap_5_directiva.jpg">
+          <img src="assets/capturas/cap_5_directiva.jpg" alt="Directiva y comités de trabajo" />
+          <div class="shot-label">🏛️ Directiva y Comités de Trabajo</div>
+        </div>
+        <div class="shot-card reveal" data-img="assets/capturas/cap_6_ayuda.jpg">
+          <img src="assets/capturas/cap_6_ayuda.jpg" alt="Manual por cargo y soporte" />
+          <div class="shot-label">📖 Manual integrado según cada cargo</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section class="section" id="preguntas">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Dudas rápidas</span>
+      <h2>Preguntas frecuentes</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq reveal">
+        <summary>¿La aplicación funciona sin internet?</summary>
+        <p>¡Sí! Solo necesitas internet un momento para iniciar la prueba de 15 días. Después puedes registrar socios, recibos o actas sin señal y los cambios se guardan en tu equipo hasta que vuelva el internet.</p>
+      </details>
+      <details class="faq reveal">
+        <summary>¿Qué pasa si pasan los 15 días y quiero comprar la licencia?</summary>
+        <p>Al terminar el plazo aparece una ventana con los datos de tu junta listos para enviarme por WhatsApp. Te la activo desde el panel y tú solo pulsas <strong>«Ya compré mi licencia — Activar ahora»</strong>: no reinstalas nada ni pierdes los datos registrados.</p>
+      </details>
+      <details class="faq reveal">
+        <summary>¿Cada junta maneja su información por separado y en privado?</summary>
+        <p>Sí. En la versión con licencia, cada Organización de Acción Comunal guarda sus datos y archivos en <strong>su propio Google Drive privado</strong>. Nadie más puede ver tus afiliados ni tus finanzas.</p>
+      </details>
+      <details class="faq reveal">
+        <summary>¿La Secretaria, el Tesorero y el Presidente ven lo mismo?</summary>
+        <p>No, tú defines los permisos. Por ejemplo, la Secretaria edita Afiliados sin ver Tesorería; el Tesorero solo ve el nombre y fecha de afiliación de los socios. En la DEMO puedes probarlo con el selector <strong>Cambiar cargo (Demo)</strong>.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="section" style="padding-top: 10px;">
+    <div class="final-banner reveal">
+      <img src="assets/escudo_comunal.png" alt="Escudo Acción Comunal" />
+      <h2>Pide la DEMO gratis y cotiza la licencia</h2>
+      <p>
+        Más de 200 juntas pueden ahorrar horas cada semana y entregar cuentas claras con un solo programa.
+        ¡Escríbeme hoy y con gusto te acompaño en la instalación!
+      </p>
+      <div class="hero-actions" style="justify-content: center;">
+        <a class="btn btn-gold" href="#descargas">⬇️ Descargar Ahora</a>
+        <a class="btn btn-wa" href="https://wa.me/573142104765?text=Hola%20Guillermo%2C%20quiero%20cotizar%20la%20licencia%20de%20Acci%C3%B3n%20Comunal%20para%20mi%20junta." target="_blank" rel="noopener">
+          💬 WhatsApp: 314 210 4765
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="politica_privacidad.html">Política de Privacidad</a> · Versión DEMO 2.8.0 · Actualizado Diciembre 2026<br />
+    Creado por <strong>Guillermo Conde Álvarez</strong> · WhatsApp: 314 210 4765 · Colombia
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-float" href="https://wa.me/573142104765?text=Hola%20Guillermo%2C%20quiero%20ayuda%20con%20la%20DEMO%20de%20Acci%C3%B3n%20Comunal." target="_blank" rel="noopener">
+    💬 WhatsApp 314 210 4765
+  </a>
+
+  <!-- Modal de Video 16:9 HD -->
+  <div class="modal-bg" id="videoModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeVideo" aria-label="Cerrar">×</button>
+      <video id="wideVideo" controls playsinline>
+        <source src="assets/comercial_16x9.mp4" type="video/mp4" />
+      </video>
+    </div>
+  </div>
+
+  <!-- Modal de Lightbox de Capturas -->
+  <div class="modal-bg" id="imgModal">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeImg" aria-label="Cerrar">×</button>
+      <img id="imgModalEl" src="" alt="Captura ampliada" />
+    </div>
+  </div>
+
+  <script>
+    // Controles del video 3D en el teléfono del Hero
+    const heroVideo = document.getElementById('heroVideo');
+    const btnMute = document.getElementById('btnMute');
+    const btnPlay = document.getElementById('btnPlay');
+
+    btnMute.addEventListener('click', () => {
+      heroVideo.muted = !heroVideo.muted;
+      btnMute.textContent = heroVideo.muted ? '🔊 Activar sonido' : '🔇 Silenciar';
+      if (heroVideo.paused) heroVideo.play().catch(() => {});
+    });
+
+    btnPlay.addEventListener('click', () => {
+      if (heroVideo.paused) {
+        heroVideo.play().catch(() => {});
+        btnPlay.textContent = '⏸ Pausar';
+      } else {
+        heroVideo.pause();
+        btnPlay.textContent = '▶ Reproducir';
+      }
+    });
+
+    // Modal de comercial 16:9 completo
+    const videoModal = document.getElementById('videoModal');
+    const wideVideo = document.getElementById('wideVideo');
+    const openWide = () => {
+      heroVideo.pause();
+      btnPlay.textContent = '▶ Reproducir';
+      videoModal.classList.add('open');
+      wideVideo.currentTime = 0;
+      wideVideo.play().catch(() => {});
+    };
+    const closeWide = () => {
+      wideVideo.pause();
+      videoModal.classList.remove('open');
+    };
+    document.getElementById('btnWatchWide').addEventListener('click', openWide);
+    document.getElementById('btnWatchWide2').addEventListener('click', openWide);
+    document.getElementById('closeVideo').addEventListener('click', closeWide);
+    videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeWide(); });
+
+    // Lightbox de capturas reales
+    const imgModal = document.getElementById('imgModal');
+    const imgModalEl = document.getElementById('imgModalEl');
+    document.querySelectorAll('.shot-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        imgModalEl.src = card.dataset.img;
+        imgModal.classList.add('open');
+      });
+    });
+    const closeImg = () => imgModal.classList.remove('open');
+    document.getElementById('closeImg').addEventListener('click', closeImg);
+    imgModal.addEventListener('click', (e) => { if (e.target === imgModal) closeImg(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeWide(); closeImg(); }
+    });
+
+    // Animaciones de aparición suave al hacer scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
